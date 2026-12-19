@@ -4,6 +4,7 @@ import { AuthProvider } from './context/AuthContext';
 import { Navbar } from './components/common/Navbar';
 import { LoginPage } from './components/auth/LoginPage';
 import { RegisterPage } from './components/auth/RegisterPage';
+import { DashboardPage } from './components/dashboard/DashboardPage';
 import { LandingPage } from './components/landing/LandingPage';
 import { SystemDesignCanvas } from './components/SystemDesignCanvas';
 
@@ -23,6 +24,15 @@ export const App: React.FC = () => {
           />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
+          <Route
+            path="/dashboard"
+            element={
+              <div className="min-h-screen bg-[#0e0e11] text-neutral-100 flex flex-col font-sans">
+                <Navbar />
+                <DashboardPage />
+              </div>
+            }
+          />
           <Route
             path="/room/:roomId"
             element={
